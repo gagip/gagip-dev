@@ -15,7 +15,7 @@
 
 | 묶음 | 조건 | 확인 방법 |
 |---|---|---|
-| 상태 | CI가 모두 통과했고 충돌이 없다. CI가 도는 중이면 사용자에게 묻지 않고 끝날 때까지 기다린다. 레포가 GitHub 자동 머지를 막아 두었어도 같다 | `gh pr checks <번호> --watch`, `gh pr view --json mergeable,mergeStateStatus` |
+| 상태 | CI가 모두 통과했고 충돌이 없다. CI가 도는 중이면 사용자에게 묻지 않고 끝날 때까지 기다린다. 레포가 GitHub 자동 머지를 막아 두었어도 같다. 실패 원인이 이 PR과 무관해도 우회 머지하지 않는다. 원인을 분석해 사용자에게 알리고 별도 PR로 먼저 고친 뒤 머지하는 것을 권장안으로 낸다(사용자가 우회를 지시한 때만 예외) | `gh pr checks <번호> --watch`, `gh pr view --json mergeable,mergeStateStatus` |
 | 상태 | base보다 뒤처졌으면 강제 push 없이 따라잡았고, 그 뒤 CI가 다시 통과했다. 강제 push가 필요하면 요청한다 | `gh pr update-branch` |
 | 상태 | 레포 룰셋이 요구하는 승인·검사를 모두 채웠다. 룰셋을 우회하지 않는다 | `gh api repos/{owner}/{repo}/rules/branches/{base}` |
 | 검증 | 완료 조건마다 PR 본문에 눈으로 볼 수 있는 증거가 붙어 있다. 화면·동작은 캡처나 실행 영상을 올려 붙이고, 명령은 실행 출력을 발췌한다. 「통과했다」는 글만 있는 조건은 증거 없음으로 본다. 기기·플랫폼을 못 써서 남은 미검증은 시뮬레이터·에뮬레이터·빌드 서버 같은 대체 수단까지 시도한 뒤에도 남은 것이고, 그 부분이 실패해도 크래시·데이터 손상·보안·결제 오류가 나지 않는다. 남은 미검증은 PR 본문과 보고에 적는다 | `verification.md`의 `check`, `gh pr view --json body`의 첨부(`user-attachments`)·출력 발췌 |
