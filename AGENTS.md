@@ -21,6 +21,9 @@ Claude Code와 Codex가 함께 쓰는 개인 플러그인 마켓플레이스 레
 
 - **PR, 작업 브랜치, worktree를 쓰지 않는다.** `main` 체크아웃에서 직접 작업한다.
 - 작업 계획서는 레포 루트 `.work/`에 둔다(gitignore). 공개 레포라 커밋하지 않는다.
+- 이 체크아웃은 다른 세션도 함께 쓸 수 있다. `git add <파일>` 뒤 `git diff --cached --name-only`로 내 파일만 담겼는지 대조하고,
+  남의 스테이징이 있으면 커밋하지 않는다. `check_consistency.py` 같은 차단 검사는 `| tail`로 잇지 않고 단독으로 실행해 종료 코드를 본다
+  (파이프는 마지막 명령의 종료 코드를 돌려줘 실패가 가려진다. 파이프가 필요하면 `set -o pipefail`).
 - 커밋은 이 레포의 `plugin-commit` 스킬을 따른다. 변경 경로로 scope를 감지하고
   `type(scope): 한글 메시지` 컨벤션을 사용한다.
 - 원격에 올릴 때는 `release` 스킬을 거친다. `git push`를 직접 호출하지 않는다.
