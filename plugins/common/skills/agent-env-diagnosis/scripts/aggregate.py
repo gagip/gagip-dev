@@ -222,7 +222,8 @@ def build(out_dir, baseline=None):
     env_sum = None
     if env:
         never = [m for m in env.get("memory") or [] if not m["opened_sessions"]]
-        rare = [d for d in env.get("details") or [] if d["opened_sessions"] <= RARE_DETAIL_SESSIONS]
+        opened = lambda d: d["opened_sessions"] + d.get("subagent_opened_sessions", 0)
+        rare = [d for d in env.get("details") or [] if opened(d) <= RARE_DETAIL_SESSIONS]
         env_sum = dict(
             sessions=env.get("sessions"), always=env.get("always") or [],
             always_bytes=sum(a["bytes"] for a in env.get("always") or []),
@@ -232,7 +233,7 @@ def build(out_dir, baseline=None):
             hooks_configured=env.get("hooks_configured") or [], hooks_fired=(env.get("hooks_fired") or [])[:10],
         )
         for d in rare:
-            cand.append(dict(source="안 읽히는 상세 파일", item=file_key(d["file"]), count=d["opened_sessions"],
+            cand.append(dict(source="안 읽히는 상세 파일", item=f'{file_key(d["file"])} (하위 세션 {d.get("subagent_opened_sessions", 0)})', count=opened(d),
                              action="읽기를 그 일을 맡는 스킬 첫 단계로 옮기거나, 필요한 줄을 스킬 본문으로 가져온다", handoff="retrospective"))
         if never:
             cand.append(dict(source="안 열리는 메모리", item=f"{len(never)}/{len(env.get('memory'))}개 파일", count=len(never),

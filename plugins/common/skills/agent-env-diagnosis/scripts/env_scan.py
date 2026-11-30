@@ -12,6 +12,7 @@
 
 import argparse
 import collections
+import glob
 import json
 import os
 import re
@@ -73,14 +74,33 @@ def key_of(path):
     return "/".join(os.path.normpath(path).split(os.sep)[-3:])
 
 
-def opened_sessions(sessions, paths):
-    """경로마다 그 경로를 도구 인자에서 언급한 세션 수."""
+def subagent_tool_args(sess):
+    """Claude 세션의 하위 세션(<session>/subagents/*.jsonl)이 부른 도구 인자를 한 문자열로 모은다."""
+    if sess.tool != "claude":
+        return ""
+    out = []
+    for path in glob.glob(os.path.join(sess.path[:-len(".jsonl")], "subagents", "*.jsonl")):
+        lines, _ = sources.read_lines(path)
+        for line in lines or []:
+            try:
+                d = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            content = (d.get("message") or {}).get("content") if isinstance(d, dict) else None
+            for c in content if isinstance(content, list) else []:
+                if isinstance(c, dict) and c.get("type") == "tool_use":
+                    out.append(json.dumps(c.get("input") or {}, ensure_ascii=False))
+    return "\n".join(out)
+
+
+def opened_sessions(sessions, paths, args_of=None):
+    """경로마다 그 경로를 도구 인자에서 언급한 세션 수. args_of가 있으면 그 함수가 낸 인자에서 찾는다."""
     by_key = collections.defaultdict(list)
     for p in paths:
         by_key[key_of(p)].append(p)
     count = collections.Counter()
     for s in sessions:
-        args = "\n".join(e.args for e in s.events if e.kind == "tool")
+        args = args_of(s) if args_of else "\n".join(e.args for e in s.events if e.kind == "tool")
         keys = {"/".join(m) for m in PATH_PART_RE.findall(args)}
         count.update(p for k in keys & by_key.keys() for p in by_key[k])
     return count
@@ -118,6 +138,9 @@ def scan(sessions, always, details, memory, hooks):
     memory_files = md_files(memory)
     det = opened_sessions(sessions, detail_files)
     mem = opened_sessions(sessions, memory_files)
+    sub_args = {id(s): subagent_tool_args(s) for s in sessions}
+    sub_det = opened_sessions(sessions, detail_files, lambda s: sub_args[id(s)])
+    sub_mem = opened_sessions(sessions, memory_files, lambda s: sub_args[id(s)])
     fired, fired_sessions = collections.Counter(), collections.Counter()
     for s in sessions:
         fired.update(s.hooks)
@@ -125,8 +148,9 @@ def scan(sessions, always, details, memory, hooks):
     return dict(
         sessions=len(sessions), by_tool=dict(collections.Counter(s.tool for s in sessions)),
         always=always_info(always),
-        details=[dict(file=f, opened_sessions=det[f]) for f in detail_files],
-        memory_dir=memory, memory=[dict(file=f, opened_sessions=mem[f]) for f in memory_files],
+        details=[dict(file=f, opened_sessions=det[f], subagent_opened_sessions=sub_det[f]) for f in detail_files],
+        memory_dir=memory,
+        memory=[dict(file=f, opened_sessions=mem[f], subagent_opened_sessions=sub_mem[f]) for f in memory_files],
         hooks_configured=[dict(file=k[0], event=k[1], entries=v) for k, v in sorted(configured_hooks(hooks).items())],
         hooks_fired=[dict(hook=k[0], kind=k[1], count=v, sessions=fired_sessions[k]) for k, v in fired.most_common()],
     )
@@ -153,19 +177,19 @@ def report(r, since, until, top):
     if r["details"]:
         w("## 상세 파일 (필요할 때 읽음) — 연 세션 수")
         w("")
-        w("| 파일 | 연 세션 |")
-        w("|---|---:|")
+        w("| 파일 | 연 세션 | 하위 세션이 연 세션 |")
+        w("|---|---:|---:|")
         for d in sorted(r["details"], key=lambda d: -d["opened_sessions"]):
-            w(f"| `{key_of(d['file'])}` | {d['opened_sessions']} |")
+            w(f"| `{key_of(d['file'])}` | {d['opened_sessions']} | {d['subagent_opened_sessions']} |")
         w("")
     if r["memory"]:
         never = [m for m in r["memory"] if not m["opened_sessions"]]
         w(f"## 메모리 — 파일 {len(r['memory'])}개 중 기간 동안 안 열린 파일 {len(never)}개 ({100 * len(never) / len(r['memory']):.0f}%)")
         w("")
-        w("| 많이 열린 파일 | 연 세션 |")
-        w("|---|---:|")
+        w("| 많이 열린 파일 | 연 세션 | 하위 세션이 연 세션 |")
+        w("|---|---:|---:|")
         for m in sorted(r["memory"], key=lambda m: -m["opened_sessions"])[:top]:
-            w(f"| `{os.path.basename(m['file'])}` | {m['opened_sessions']} |")
+            w(f"| `{os.path.basename(m['file'])}` | {m['opened_sessions']} | {m['subagent_opened_sessions']} |")
         w("")
         w("목록 파일(MEMORY.md 등)이 매 세션 자동으로 실리면 한 줄 요약만으로 쓰였을 수 있다. 안 열린 것이 곧 쓸모없다는 뜻은 아니다.")
         w("")

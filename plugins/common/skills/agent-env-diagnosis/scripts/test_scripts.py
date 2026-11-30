@@ -162,6 +162,13 @@ class EnvScanTest(Fixture):
         opened = {os.path.basename(m["file"]): m["opened_sessions"] for m in r["memory"]}
         self.assertEqual(opened, {"MEMORY.md": 0, "feedback-a.md": 1, "feedback-b.md": 0})
 
+    def test_subagent_opens_counted_separately(self):
+        write_jsonl(os.path.join(self.claude, "projects", "-work-app", "s-other", "subagents", "agent-2.jsonl"),
+                    claude_rows("하위", "하위", opened=(os.path.join(self.mem, "feedback-b.md"),)))
+        r = env_scan.scan(sources.load_sessions("all"), [], [], self.mem, [])
+        got = {os.path.basename(m["file"]): (m["opened_sessions"], m["subagent_opened_sessions"]) for m in r["memory"]}
+        self.assertEqual(got, {"MEMORY.md": (0, 0), "feedback-a.md": (1, 0), "feedback-b.md": (0, 1)})
+
 
 class PipelineTest(Fixture):
     def run_sessions(self):

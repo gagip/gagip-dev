@@ -24,7 +24,7 @@ argument-hint: (선택) 단계와 기간 — "진단 30" , "개선", "2026-08-01
 
 | 도구 | 위치 | 비고 |
 |---|---|---|
-| Claude Code | `${CLAUDE_CONFIG_DIR:-~/.claude}/projects/*/*.jsonl` | 하위 세션(`subagents/`)은 제외 |
+| Claude Code | `${CLAUDE_CONFIG_DIR:-~/.claude}/projects/*/*.jsonl` | 하위 세션(`subagents/`)은 제외. 단 상세 파일·메모리를 연 수는 하위 세션 것도 따로 센다 |
 | Codex | `${CODEX_HOME:-~/.codex}/sessions/**`, `archived_sessions/*.jsonl(.zst)` | 하위 세션(`session_meta.source.subagent`)은 제외. `.zst`는 `zstd` 명령이 없으면 건너뛰고 개수를 결과 맨 위에 적는다 |
 
 모든 스크립트는 `--source all|claude|codex`(기본 all)로 고른다. Codex는 스킬 호출이 따로 기록되지
