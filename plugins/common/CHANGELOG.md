@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [0.74.7] - 2026-11-30
+
+### ♻️ Refactor
+- **grill**: 넣을지·어느 방향인지부터 정할 일은 discover-problem에 넘기는 경계를 설명에 넣는다 (`b47fb14`)
+- **market-research**: 질문 쓰기 규칙과 결론 문서 형식을 `references/`로 옮긴다 (`b47fb14`)
+
 ## [0.74.6] - 2026-11-30
 
 ### ♻️ Refactor
