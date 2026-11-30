@@ -6,6 +6,7 @@ description: >
   "릴리즈해줘", "배포해줘", "버전 올려줘", "release 해줘", "publish 해줘",
   "버전 업데이트하고 배포해줘" 등의 표현이 나오면 반드시 이 스킬을 사용할 것.
   중간 확인 없이 push까지 한 번에 끝낸다 — 이 스킬을 부르는 것이 곧 push 승인이다.
+  단, 이번 작업이 아닌 미push 커밋이 섞였으면 push 전에 확인받는다.
 allowed-tools: Bash, Read, Write, Edit, Glob, Grep
 ---
 
@@ -23,10 +24,10 @@ git rebase origin/<현재 브랜치>                   # 충돌이면 중단하�
 
 그다음 아래 정보를 수집한다.
 
-**플러그인 감지** — 변경된 파일 기준으로 자동 감지:
+**플러그인 감지** — 플러그인마다 마지막 태그 이후 변경된 파일로 감지한다. 태그가 없는 플러그인은 `plugins/<name>/` 전체를 대상으로 본다:
 
 ```bash
-git diff --name-only HEAD~1..HEAD 2>/dev/null || git diff --name-only --cached
+git diff --name-only "<플러그인명>/v<마지막 버전>..HEAD" -- plugins/<플러그인명>/
 ```
 
 - `plugins/<name>/` 파일 변경 → 해당 `<name>` 플러그인 (디렉터리명이 곧 플러그인명, 하드코딩 금지)
@@ -112,6 +113,8 @@ git tag -a "<플러그인명>/v<새 버전>" -m "Release <플러그인명> v<새
 
 #### 2-5. Push
 
+push 전에 `git log origin/<현재 브랜치>..HEAD --oneline`을 실행한다. 이번 릴리스에서 만든 커밋이 아닌 것이 섞여 있으면 목록을 보이고 확인받은 뒤 push한다.
+
 push는 **개인 계정 `gagip`**로 한다. gh 활성 계정이 `gagip`가 아니면 `gh auth switch --user gagip`로 전환 후 push하고, 끝나면 원래 계정으로 복원한다.
 
 ```bash
@@ -142,7 +145,7 @@ git push origin "<플러그인명>/v<새 버전>"
 ## 행동 원칙
 
 - `release_check.py`가 실패하면 즉시 중단하고 사용자에게 보고한다
-- 중단점을 두지 않는다. 1단계 수집이 끝나면 3단계 보고까지 이어서 진행한다 (검증 실패와 rebase 충돌은 예외)
+- 중단점을 두지 않는다. 1단계 수집이 끝나면 3단계 보고까지 이어서 진행한다 (검증 실패, rebase 충돌, 이번 작업이 아닌 미push 커밋은 예외)
 - 두 `plugin.json` 수정 전 반드시 Read로 현재 내용을 확인하고 `name`·`version`·`description`이 일치하는지 검증한다
 - Claude와 Codex manifest의 버전은 항상 동일하게 범프한다
 - 릴리스 직전 `python3 scripts/check_consistency.py`를 다시 실행한다
