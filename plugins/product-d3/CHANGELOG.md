@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## [0.2.2] - 2026-11-30
+
+### ♻️ Refactor
+- **deliver-work·discover-problem·validate-hypothesis**: 시안 비교를 `compare-mockups` 대신 프로젝트 지침의 시안 스킬로 넘기고, 없으면 현재 화면과 시안 HTML을 나란히 그리게 한다 (`0430246`)
+
 ## [0.2.1] - 2026-11-30
 
 ### 🐛 Fix
