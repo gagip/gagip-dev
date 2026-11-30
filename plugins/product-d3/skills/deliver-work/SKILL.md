@@ -177,8 +177,10 @@ python3 <이 플러그인>/scripts/scope_check.py --base <base> --root <레포> 
 옮겼으면 PRD에 다시 적지 않는다. PRD·`PRODUCT.md`를 고쳤으면 아래 명령으로 형식을 검사한다.
 
 ```bash
-python3 <이 플러그인>/scripts/check_d3_docs.py --root <프로젝트>
+python3 <이 플러그인>/scripts/check_d3_docs.py --root <프로젝트> --product <PRODUCT.md 경로> --features <기능 PRD 폴더>
 ```
+
+경로는 프로젝트 `AGENTS.md`가 정한 값을 쓴다. 정한 값이 없으면 `PRODUCT.md`와 `docs/features`다.
 
 ### 제출
 

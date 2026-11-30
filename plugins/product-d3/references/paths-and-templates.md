@@ -21,8 +21,10 @@ python3 <플러그인>/scripts/d3_scaffold.py experiment <slug> --feature <featu
 ## 검사
 
 ```bash
-python3 <플러그인>/scripts/check_d3_docs.py --root <프로젝트>
+python3 <플러그인>/scripts/check_d3_docs.py --root <프로젝트> --product <PRODUCT.md 경로> --features <기능 PRD 폴더>
 ```
+
+경로는 위 「경로 정하기」로 정한 값을 쓴다.
 
 `PRODUCT.md` 일곱 칸, PRD 필수 칸(Purpose·Problem·Scope·Success Criteria), 상대 링크, 실험 기록 형식을 본다. 오류가 있으면 고친다. 경고(PRD 체크리스트)는 완료 조건을 테스트로 옮겼는지 보고 판단한다.
 

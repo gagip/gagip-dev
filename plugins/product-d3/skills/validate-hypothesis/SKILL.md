@@ -47,5 +47,7 @@ python3 <이 플러그인>/scripts/d3_scaffold.py experiment <slug> --feature <f
 | 유보 | 필요한 증거를 모을 방법을 제안 |
 
 ```bash
-python3 <이 플러그인>/scripts/check_d3_docs.py --root <프로젝트>
+python3 <이 플러그인>/scripts/check_d3_docs.py --root <프로젝트> --product <PRODUCT.md 경로> --features <기능 PRD 폴더>
 ```
+
+경로는 프로젝트 `AGENTS.md`가 정한 값을 쓴다. 정한 값이 없으면 `PRODUCT.md`와 `docs/features`다.

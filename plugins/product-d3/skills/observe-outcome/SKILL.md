@@ -30,18 +30,12 @@ PRD의 Success Criteria에서 대상 사용자, 관찰 항목, 성공으로 볼 
 
 ## 3. 원인 분류
 
-문제나 새 근거를 이 순서로 묻는다.
+[change-propagation.md](../../references/change-propagation.md)의 「변경 원인 분기」 순서로 가르고, 먼저 걸린 갈래에서 멈춘다. 갈래마다 다음을 맡는 곳은 이렇다.
 
-| 순서 | 질문 | 아니오면 | 다음을 맡는 곳 |
-|---|---|---|---|
-| 1 | 의도된 동작대로 작동하나 | 구현·계약 결함 | Bug Fix(`deliver-work`) |
-| 2 | 사용자가 쓸 수 있고 해결책이 효과적인가 | 사용성 문제 또는 해결책 효과 부족 | Enhancement(`deliver-work`) 또는 해결책 재탐색(`discover-problem`) |
-| 3 | 문제·사용자 가설이 맞나 | 4로 간다 | — |
-| 4 | 대상 사용자·핵심 문제·가치가 틀렸다는 관찰이 쌓였거나, 방향을 유지할 수 없는 제약이 확인됐나 | 문제 가설만 다시 세움 | 예면 `set-direction`, 아니오면 `discover-problem` |
-
-- 1·2가 아니오면 거기서 멈춘다. 셋 다 예면 방향을 유지하고 개선 후보를 적는다.
-- 근거가 부족해 어느 칸인지 가를 수 없으면 조사·검증을 먼저 제안한다.
-- 성과가 낮다는 사실만으로 방향 변경을 권하지 않는다.
+- 구현·계약 결함 → Bug Fix(`deliver-work`)
+- 사용성 문제·해결책 효과 부족 → Enhancement(`deliver-work`) 또는 해결책 재탐색(`discover-problem`)
+- 문제 가설 재검토 → `discover-problem`, 방향 재검토 → `set-direction`
+- 끝까지 통과 → 방향을 유지하고 개선 후보를 적는다
 
 ## 4. 판정과 반영
 
@@ -49,7 +43,9 @@ PRD의 Success Criteria에서 대상 사용자, 관찰 항목, 성공으로 볼 
 - 사람이 고른 뒤 PRD의 Success Criteria·Rationale 중 바뀐 것만 고친다. 제거면 PRD 첫머리에 날짜와 이유를 적는다.
 
 ```bash
-python3 <이 플러그인>/scripts/check_d3_docs.py --root <프로젝트>
+python3 <이 플러그인>/scripts/check_d3_docs.py --root <프로젝트> --product <PRODUCT.md 경로> --features <기능 PRD 폴더>
 ```
+
+경로는 프로젝트 `AGENTS.md`가 정한 값을 쓴다. 정한 값이 없으면 `PRODUCT.md`와 `docs/features`다.
 
 보고: 성과 조건 대비 관찰(표), 표본·기간 충분성, 원인 분류와 근거, 권장 판정, 다음을 맡는 곳.
