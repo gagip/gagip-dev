@@ -34,7 +34,7 @@
 
 ## 3. 넘기기
 
-- 지침·스킬 수정: `retrospective`를 열어 고른 후보를 업데이트 후보로 넘긴다. 후보 검증(`retro-verifier`) → 사용자 확인 → 반영은 그 스킬이 한다.
+- 지침·스킬 수정: `retrospective`를 열어 고른 후보를 업데이트 후보로 넘긴다. 후보 검증 → 사용자 확인 → 반영은 그 스킬이 한다.
 - 메모리 정리: `consolidate-memory`에 안 열린 파일 목록(`report_data.json`의 `env.memory_never_files`)을 넘긴다.
 - 새 스킬: `build-skill`.
 
