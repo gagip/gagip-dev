@@ -23,7 +23,7 @@ Verify → Finalize)를 건다.
 | 일 | `common` 스킬 |
 |---|---|
 | 요구가 흐린 작업의 착수 전 인터뷰 | `grill` |
-| 화면 방향을 시안으로 비교 | `compare-mockups` |
+| 화면 방향을 시안으로 비교 | 프로젝트 지침의 시안 스킬 |
 | 원자료가 남는 시장 조사 | `market-research` |
 | 스킬 자체의 반복 평가 | `build-skill` |
 | 회고 | `retrospective` |

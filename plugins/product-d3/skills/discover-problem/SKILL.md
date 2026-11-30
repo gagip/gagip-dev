@@ -45,7 +45,7 @@ Purpose·Problem(관찰과 가설)·Solution(후보와 지금의 선택)·Non-go
 | 결정을 바꿀 가정이 확인되지 않음 | 실험 | `validate-hypothesis` |
 | 해결책·작은 구현 범위·성공 판단 방법을 설명할 수 있음 | 구현 | `deliver-work` |
 
-판정과 근거를 보이고 사람이 고르게 한다. 화면 방향이 갈리는 가정이면 시안 비교(`compare-mockups`)가 가장 싼 확인 방법인지 함께 제안한다.
+판정과 근거를 보이고 사람이 고르게 한다. 화면 방향이 갈리는 가정이면 시안 비교(프로젝트 지침의 시안 스킬)가 가장 싼 확인 방법인지 함께 제안한다.
 
 ```bash
 python3 <이 플러그인>/scripts/check_d3_docs.py --root <프로젝트>
