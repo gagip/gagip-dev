@@ -48,7 +48,13 @@
       "Bash(git push*)",
       "Bash(ls*)",
       "Bash(bash .claude/skills/*/scripts/*.sh*)",
-      "Bash(python .claude/skills/*/scripts/*.py*)"
+      "Bash(python .claude/skills/*/scripts/*.py*)",
+      "Bash(git fetch*)",
+      "Bash(git rev-list*)",
+      "Bash(git rebase origin/*)",
+      "Bash(gh auth switch*)",
+      "Bash(python3 scripts/*)",
+      "Bash(python3 plugins/*)"
     ]
   }
 }
