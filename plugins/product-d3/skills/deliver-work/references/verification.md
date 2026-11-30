@@ -38,7 +38,6 @@ python3 scripts/verify.py check --repo <레포> --evidence <작업폴더>/eviden
 
 - `check_page.py <HTML|URL> --shots <폴더>` (`uv run`): 앵커·로컬 링크·이미지·콘솔 오류·도착 주소. 외부 링크 네트워크 실패는 미확인으로 따로 센다. HTML 보고를 보내기 전에 돌린다.
 - `prove_android_launch.py --serial <기기> --package <앱> --shots <폴더>`: 앱 실행 캡처, 흰 화면, 그 앱의 치명 오류.
-- `state_snapshot.py`: PR·CI·태그·설정한 서버 응답을 읽기 전용으로 모아 시각과 함께 저장한다. 지금 상태를 단정하기 전에 돌린다.
 
 ## 사람 확인
 
