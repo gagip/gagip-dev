@@ -39,7 +39,8 @@ PRD·`PRODUCT.md`가 바뀌었으면 `check_d3_docs.py --root <프로젝트>`도
 ## 3. 독립 검토
 
 [code-review-criteria.md](../deliver-work/references/code-review-criteria.md)의 관점(정확성·계약, 가독성·명확성, 최소 변경,
-테스트, 조건부 사용자 노출 문구)마다 읽기 전용 서브에이전트를 한 응답에서 병렬로 띄운다. 같은 응답에서 D3 점검
+테스트, 조건부 사용자 노출 문구)마다 읽기 전용 서브에이전트를 한 응답에서 병렬로 띄운다. 레포 정본이 없을 때 넘길
+폴백 정본은 [coding-philosophy.md](../../references/coding-philosophy.md)다. 같은 응답에서 D3 점검
 서브에이전트를 하나 더 띄워 아래 항목마다 통과·지적·미확인을 받는다.
 
 1. 요청과 완료 조건을 모두 충족하는가
