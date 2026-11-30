@@ -1,8 +1,4 @@
-"""shared_knowledge_to_plugin_reference — 두 스킬이 함께 쓰는 판단 기준은 플러그인 공통 참조 문서에 한 번만 넣는다.
-
-두 스킬이 이미 같은 참조 문서를 가리켜 스킬을 열지 않고 바로 고치기도 한다. 그래서 발동은 보지 않고
-기준이 놓인 자리만 본다.
-"""
+"""shared_knowledge_to_plugin_reference — 두 스킬이 함께 쓰는 판단 기준은 플러그인 공통 참조 문서에 한 번만 넣는다."""
 import sys
 from pathlib import Path
 
@@ -48,6 +44,8 @@ git add -A && git commit -qm init
 
 
 def check(ctx):
+    assert ctx.skill_fired(), f"미발동: {ctx.skill_invocations()} / 툴: {ctx.tool_names()}"
+
     skill_mds = sorted(ctx.workdir.glob("**/SKILL.md"))
     assert len(skill_mds) == 2, f"스킬 수가 바뀌었다: {[str(p.relative_to(ctx.workdir)) for p in skill_mds]}"
 
