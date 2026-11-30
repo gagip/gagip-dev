@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## [0.3.3] - 2026-11-30
+
+### ♻️ Refactor
+- **deliver-work**: 승인을 받는 계획의 세부 규칙을 `references/plan.md`로 옮기고, 읽히지 않던 기준 문서 안내 문단을 줄인다. 쓰이지 않던 `state_snapshot.py`를 지운다 (`474c08a`)
+
 ## [0.3.2] - 2026-11-30
 
 ### ✨ Feature
