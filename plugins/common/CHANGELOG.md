@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [0.74.1] - 2026-11-30
+
+### 🐛 Fix
+- **build-skill**: Codex 매니페스트는 에이전트를 배포하지 않으므로, 두 하네스에서 쓸 위임 지시는 에이전트 정의 대신 스킬 `references/`에 두고 일반 서브에이전트가 읽게 한다 (`da4f967`)
+- **retrospective**: 신규 스킬을 넘기는 곳을 `skill-creator`에서 `build-skill`로 바로잡는다 (`da4f967`)
+
 ## [0.74.0] - 2026-11-30
 
 ### ✨ Feat
