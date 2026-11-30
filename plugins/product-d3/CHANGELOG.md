@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## [0.3.1] - 2026-11-30
+
+### ♻️ Refactor
+- **discover-problem**: 기능 하나가 방향에 맞는지 판정을 set-direction에서 넘겨받고, 미확정 줄은 보류 근거로 쓰지 않고 묻는다. 조사로 방향 정하기 요청을 설명에 넣는다 (`fa2d238`)
+- **set-direction**: 초안·점검·변경만 남기고, 프로젝트의 확정 표시 규칙을 먼저 따른다. 초안 규칙은 `references/product-draft.md`로 옮겨 setup-d3와 함께 쓴다 (`fa2d238`)
+- **setup-d3·observe-outcome**: 초안 절을 하나로 줄이고, 원인 분류 표를 `change-propagation.md` 링크로 바꾼다 (`fa2d238`)
+- **D3 스킬 6개**: 문서 검사 명령에 `--product`·`--features`를 넣어 프로젝트가 정한 경로로 검사한다 (`fa2d238`)
+
 ## [0.3.0] - 2026-11-30
 
 ### ♻️ Refactor
