@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## [0.74.2] - 2026-11-30
+
+### 🐛 Fix
+- **retrospective**: 분류 카테고리 수를 표의 5행과 맞춘다 (`0654ce5`)
+
+### ♻️ Refactor
+- **critique-research**: `ai-tone-auditor` 에이전트를 관점 표의 「AI 티」 관점과 `references/ai-tone.md`로 옮겨 Codex에서도 쓰이게 한다. "AI 티 나는지 봐줘" 요청에 열리고, 발동·기준 전달 eval을 더한다 (`a45c1cc`)
+
 ## [0.74.1] - 2026-11-30
 
 ### 🐛 Fix
