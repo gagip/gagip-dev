@@ -38,7 +38,7 @@ python3 <플러그인>/scripts/check_d3_docs.py --root <프로젝트> --product 
 | Requirements | 사용자에게 보장할 것. 구현 전 합의할 상세 동작·완료 조건은 임시로 적고, 계약·테스트로 옮기면 지운다 | 구현 전 |
 | Scope / Non-goals | 이번에 하는 것과 하지 않는 것 | 구현 전 |
 | Constraints | 규제·외부 의존·기술 제약과 바꿀 수 있는지 | 필요할 때 |
-| Success Criteria | 성과 조건: 대상·관찰 항목·판정 기준·볼 날 | 구현 전(신규 기능은 필수) |
+| Success Criteria | 성과 조건: 대상·관찰 항목·판정 기준·판정 날짜 | 구현 전(신규 기능은 필수) |
 | Rationale | 선택 이유, 버린 안, 남은 불확실성, 바뀐 이유(날짜) | 결정할 때마다 |
 | References | 조사·디자인·결정 기록, 동작을 보장하는 코드·테스트 위치 | 구현 뒤 |
 
