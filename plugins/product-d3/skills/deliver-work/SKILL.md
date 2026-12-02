@@ -143,8 +143,15 @@ python3 <이 플러그인>/scripts/scope_check.py --base <base> --root <레포> 
 | Bug Fix | 의도가 불명확해서 생긴 결함일 때만 한 줄 보강 |
 | Refactoring | 고치지 않음 |
 
-중요한 결정 근거는 PRD Rationale에 적고, 커밋 메시지로 충분하면 따로 적지 않는다. 완료 조건 체크리스트를 테스트로
-옮겼으면 PRD에 다시 적지 않는다. PRD·`PRODUCT.md`를 고쳤으면 아래 명령으로 형식을 검사한다.
+결정 근거를 PRD Rationale에 적을지는 아래로 가른다. 적지 않는 쪽은 커밋 메시지와 레포 문서에 둔다.
+
+| Rationale에 적는다 | 적지 않는다 |
+|---|---|
+| 제품 의도·범위·제약·성공 기준을 바꾼 결정 | 이미 PRD에 있는 요구를 채운 구현 |
+| 버린 안이 있고 다시 논의될 결정 | 기술 선택(라이브러리·구조). PRD 제약을 바꾸면 적는다 |
+| 가설·미합의 위에서 승인받아 진행한 일과 되돌릴 범위 | 리뷰에서 나온 수정·보안 보강 |
+
+완료 조건 체크리스트를 테스트로 옮겼으면 PRD에 다시 적지 않는다. PRD·`PRODUCT.md`를 고쳤으면 아래 명령으로 형식을 검사한다.
 
 ```bash
 python3 <이 플러그인>/scripts/check_d3_docs.py --root <프로젝트> --product <PRODUCT.md 경로> --features <기능 PRD 폴더>
