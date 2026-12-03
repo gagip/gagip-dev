@@ -108,7 +108,7 @@ python3 <이 플러그인>/scripts/scope_check.py --base <base> --root <레포> 
 1. 재사용·단순화·효율을 정리한다. 정리 도구가 없으면 읽기 전용 서브에이전트에 diff를 주고 같은 관점으로 검토받는다.
 2. [code-review-criteria.md](references/code-review-criteria.md)대로 관점별 독립 리뷰어를 한 응답에서 병렬로 띄운다.
    범위는 `git diff <base>...HEAD`, `git diff HEAD`, `git ls-files --others --exclude-standard`를 합친 것이다.
-   같은 응답에서 code-review-criteria.md 5절의 D3 점검도 띄운다. 화면을 바꿨으면 screen-check.md 3절의 독립 화면 검토도 띄운다.
+   위 `scope_check.py` 출력을 모든 리뷰어에게 함께 넘긴다. 같은 응답에서 code-review-criteria.md 5절의 D3 점검도 띄운다. 화면을 바꿨으면 screen-check.md 3절의 독립 화면 검토도 띄운다.
 3. 이 변경으로 틀리게 된 레포 안 문서(README·지침·`docs/`)를 같은 브랜치에서 고친다. 변경이 외부 콘솔 값·키 발행 같은
    새 운영 절차를 만들면 그 절차도 레포 운영 문서에 추가한다. 레포 밖 문서는 보고에 목록으로 남긴다.
 4. 고친 것이 있으면 자동 검사(타입·린트·테스트)와 범위 검사를 다시 돌린다. 화면을 다시 바꿨으면 캡처도 다시 찍는다.
@@ -121,6 +121,8 @@ python3 <이 플러그인>/scripts/scope_check.py --base <base> --root <레포> 
 
 끝났다고 보는 기준:
 - 타입 검사·린트·전체 테스트를 실제로 돌려 통과했다.
+- 동작이 바뀌는 변경이면 위 2번 독립 리뷰를 띄워 돌아온 보고를 판정했다. 바뀐 줄 수는 생략 사유가 아니다. 오타·문구처럼
+  동작이 그대로인 수정만 생략한다.
 - `scope_check.py`가 오류 0이거나, 걸린 항목마다 요청 범위 안이라는 근거를 적었다. 테스트 삭제·skip·기대값 완화로
   통과시키지 않았다.
 - 화면을 바꾼 diff면 실제로 띄운 화면 캡처를 계획의 `화면 기준`과 항목마다 대조했다(screen-check.md 2절).
