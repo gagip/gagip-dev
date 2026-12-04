@@ -1,0 +1,34 @@
+{
+  "name": "game-design",
+  "description": "게임 재미 요소를 작동하는 웹 체험판으로 빠르게 찾는 게임 기획 스킬",
+  "version": "0.1.0",
+  "author": {
+    "name": "gagip",
+    "url": "https://github.com/gagip"
+  },
+  "homepage": "https://github.com/gagip/gagip-dev",
+  "repository": "https://github.com/gagip/gagip-dev",
+  "keywords": [
+    "game",
+    "prototype",
+    "skills"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Game Design",
+    "shortDescription": "게임 재미를 체험판으로 빠르게 찾는 스킬",
+    "longDescription": "후보를 넓게 내고 소거법으로 선호를 뽑은 뒤, 작동하는 단일 HTML 체험판을 판마다 한 가지씩 바꿔 가며 사용자 소감으로 재미 요소를 거르는 스킬입니다.",
+    "developerName": "gagip",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "이 게임 재미 요소를 체험판으로 찾아보자",
+      "다음 판 만들어줘",
+      "동기부여 장치 후보 보여줘"
+    ]
+  }
+}

@@ -13,6 +13,11 @@
       "name": "product-d3",
       "source": "./plugins/product-d3",
       "description": "Product D3(Direction·Discovery·Delivery) 제품 개발 워크플로 스킬"
+    },
+    {
+      "name": "game-design",
+      "source": "./plugins/game-design",
+      "description": "게임 재미 요소를 작동하는 웹 체험판으로 빠르게 찾는 게임 기획 스킬"
     }
   ]
 }

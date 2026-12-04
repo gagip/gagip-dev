@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>체험판</title>
+<style>
+/* 뼈대만 있다. 화면·규칙은 판마다 바꾼다. 지킬 것: 하루가 저절로 흐름, 빠르게·멈춤, 남은 시간, 끝의 판정 질문, G_tick·G_state */
+:root{color-scheme:light dark;--bg:light-dark(#f4efe3,#1b1a17);--ink:light-dark(#2b2823,#efe9dc);--sub:light-dark(#6b6457,#a9a192);--card:light-dark(#fffdf7,#26241f);--line:light-dark(#ddd3bf,#3f3b33);--acc:light-dark(#b8452f,#ec8b73)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overflow-x:clip}
+main{max-width:460px;margin:0 auto;padding:20px 14px 60px}
+h1{font-size:26px;line-height:1.15;margin:0 0 6px}p{margin:0 0 8px}.sub{color:var(--sub);font-size:14px}
+.phone{background:var(--card);border:3px solid var(--ink);border-radius:30px;padding:12px;display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 8px;font-size:14px}
+.time{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sub)}.tbar{flex:1;height:6px;background:var(--line);border-radius:3px;overflow:hidden}.tbar i{display:block;height:100%;width:0;background:var(--acc)}
+.stage{width:100%;height:auto;border-radius:18px;display:block;touch-action:manipulation}
+.msg{min-height:64px;background:light-dark(#f6f1e5,#1f1d19);border-radius:14px;padding:10px 12px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px}
+button.b{font:inherit;font-size:15px;min-height:44px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:6px 14px;cursor:pointer}
+button.go{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+button:disabled{opacity:.4;cursor:default}button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.verdict{margin-top:12px;padding:12px;border:2px dashed var(--acc);border-radius:16px}.verdict p{margin:10px 0 4px}.verdict button.on{background:var(--ink);color:var(--bg)}
+textarea{width:100%;font:inherit;margin-top:6px}
+pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:14px}
+</style></head><body><main>
+<h1>__이름__ 1판</h1>
+<p>__무엇을 하는 판인지 두세 문장. 목표와 플레이어가 하는 일__</p>
+<p class="sub">__시간이 어떻게 흐르는지. 2판부터는 "N-1판과 다른 점: ..."을 꼭 적는다__</p>
+<div class="phone">
+<div class="bar"><b id="day"></b><span id="info"></span></div>
+<div class="time"><span id="left"></span><div class="tbar"><i id="tfill"></i></div></div>
+<svg class="stage" id="stage" viewBox="0 0 340 240" role="img" aria-label="장면"></svg>
+<div class="msg" id="msg" aria-live="polite"></div>
+<div class="ctl"><button class="b go" id="act">__오늘 한 일__</button></div>
+<div class="ctl"><button class="b" id="play">멈춤</button><button class="b" id="fast">빠르게</button></div>
+</div>
+<div class="verdict" id="verdict" hidden>
+<b>끝.</b>
+<p class="sub">"재밌나"는 묻지 않는다. 체험판으로는 거를 것만 거른다.</p>
+<p>1. 거슬리거나 귀찮은 점이 있었나?</p><div class="ctl" data-q="bother"></div><textarea id="botherT" rows="2" placeholder="있었다면 무엇이"></textarea>
+<p>2. 실제로 할 때 떠오를 것 같은 생각이 있나?</p><div class="ctl" data-q="thought"></div><textarea id="thoughtT" rows="2" placeholder="떠오른 생각"></textarea>
+<p>3. 이번 판에서 더한 __더한 것__을 빼면?</p><div class="ctl" data-q="cut"></div>
+<pre id="out"></pre><button class="b" id="copy">복사</button> <button class="b" id="reset">처음부터</button>
+</div>
+</main>
+<script>
+{
+const NAME="__이름__ 1판",N=14,DAY_MS=4000;          // 판 이름, 날 수, 하루 길이(ms)
+const Q={bother:["있었다","없었다"],thought:["있다","없다"],cut:["아쉽다(남긴다)","상관없다(뺀다)","모르겠다(보류)"]};
+const $=s=>document.querySelector(s);
+const jo=(w,a,b)=>((w.charCodeAt(w.length-1)-0xac00)%28?w+a:w+b);   // 받침 따라 조사: jo("꽃","을","를")
+const seeded=s=>()=>(s=(s*16807)%2147483647)/2147483647;            // 같은 순서로 같은 결과
+let G,rnd,ans={},paused=false,fast=false,last=performance.now();
+const fresh=()=>{rnd=seeded(7);return{day:1,tick:0,acted:0,today:false,done:false,msg:"1일째. __첫 안내__"}};
+
+function nextDay(){
+ if(G.day>=N){G.done=true;G.msg="끝났다. __결과 한 줄__";return;}
+ G.day++;G.today=false;G.msg=`${G.day}일째 아침. __저절로 생긴 변화__`;}
+function act(){G.today=true;G.acted++;G.msg="__한 일의 결과__";}
+
+function draw(){
+ $("#stage").innerHTML=`<rect width="340" height="240" fill="#bfe2f0"/><rect y="150" width="340" height="90" fill="#8dbf76"/>`;
+ $("#day").textContent=`${G.day}일째 / ${N}`;
+ $("#info").textContent="";
+ $("#msg").innerHTML=G.msg;
+ $("#act").disabled=G.done||G.today;
+ $("#play").textContent=paused?"계속":"멈춤";$("#fast").textContent=fast?"보통 속도":"빠르게";
+ $("#verdict").hidden=!G.done;
+ document.querySelectorAll("[data-q]").forEach(el=>{const q=el.dataset.q;el.innerHTML=Q[q].map(v=>`<button class="b ${ans[q]===v?"on":""}" data-a="${q}|${v}">${v}</button>`).join("")});
+ $("#out").textContent=`${NAME}
+거슬린 점: ${ans.bother||"?"} ${$("#botherT").value}
+떠오른 생각: ${ans.thought||"?"} ${$("#thoughtT").value}
+__더한 것__ 빼면: ${ans.cut||"?"}
+(한 날 ${G.acted} / ${G.day})`;}
+
+function loop(now){const dt=now-last;last=now;
+ if(!paused&&!G.done){G.tick+=dt*(fast?3:1);if(G.tick>=DAY_MS){G.tick=0;nextDay();draw();}}
+ $("#tfill").style.width=(G.done?100:G.tick/DAY_MS*100)+"%";
+ $("#left").textContent=G.done?"끝":paused?"멈춤":`내일까지 ${Math.ceil((DAY_MS-G.tick)/1000/(fast?3:1))}초 · 끝까지 ${N-G.day}일`;
+ requestAnimationFrame(loop);}
+
+G=fresh();
+document.addEventListener("click",e=>{const t=e.target.closest("[data-a],#act,#play,#fast,#reset");if(!t)return;
+ if(t.id==="act"){if(!t.disabled)act()}else if(t.id==="play")paused=!paused;else if(t.id==="fast")fast=!fast;
+ else if(t.id==="reset"){G=fresh();ans={}}else{const[q,v]=t.dataset.a.split("|");ans[q]=v}draw();});
+["#botherT","#thoughtT"].forEach(s=>$(s).addEventListener("input",draw));
+$("#copy").addEventListener("click",()=>{navigator.clipboard?.writeText($("#out").textContent).then(()=>{$("#copy").textContent="복사됨"}).catch(()=>{})});
+window.G_tick=()=>{nextDay();draw()};window.G_state=()=>G;   // autoplay.py 계약
+draw();requestAnimationFrame(loop);
+}
+</script></body></html>
